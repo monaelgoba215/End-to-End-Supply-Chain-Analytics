@@ -1,0 +1,270 @@
+version: 2
+
+models:
+
+  # =========================
+  # DIMENSIONS
+  # =========================
+
+  - name: dim_customers
+    description: Customer dimension table
+
+    columns:
+      - name: customer_sk
+        tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+
+
+  - name: dim_stock_items
+    description: Stock items dimension
+
+    columns:
+      - name: stock_item_sk
+        tests:
+          - unique
+          - not_null
+
+      - name: stock_item_id
+        tests:
+          - unique
+          - not_null
+
+
+  - name: dim_suppliers
+    description: Suppliers dimension
+
+    columns:
+      - name: supplier_sk
+        tests:
+          - unique
+          - not_null
+
+      - name: supplier_id
+        tests:
+          - unique
+          - not_null
+
+
+  - name: dim_transaction_types
+    description: Transaction types dimension
+
+    columns:
+      - name: transaction_type_sk
+        tests:
+          - unique
+          - not_null
+
+      - name: transaction_type_id
+        tests:
+          - unique
+          - not_null
+
+
+  - name: dim_people
+    description: Employees and salespeople dimension
+
+    columns:
+      - name: sales_person_sk
+        tests:
+          - unique
+          - not_null
+
+      - name: person_id
+        tests:
+          - unique
+          - not_null
+
+
+  - name: dim_date
+    description: Date dimension table
+
+    columns:
+      - name: date_sk
+        tests:
+          - unique
+          - not_null
+
+      - name: date
+        tests:
+          - unique
+          - not_null
+
+
+  - name: dim_time
+    description: Time dimension table
+
+    columns:
+      - name: timesk
+        tests:
+          - unique
+          - not_null
+
+      - name: time
+        tests:
+          - unique
+          - not_null
+
+
+  # =========================
+  # FACT SALES
+  # =========================
+
+  - name: fact_sales
+    description: Sales fact table
+
+    columns:
+
+      - name: sales_sk
+        tests:
+          - unique
+          - not_null
+
+      - name: customer_sk_fk
+        tests:
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_sk
+
+      - name: sales_person_sk_fk
+        tests:
+          - relationships:
+              to: ref('dim_people')
+              field: sales_person_sk
+
+      - name: stock_item_sk_fk
+        tests:
+          - relationships:
+              to: ref('dim_stock_items')
+              field: stock_item_sk
+
+      - name: order_date_sk_fk
+        tests:
+          - relationships:
+              to: ref('dim_date')
+              field: date_sk
+
+      - name: expected_delivery_date_sk_fk
+        tests:
+          - relationships:
+              to: ref('dim_date')
+              field: date_sk
+
+      - name: picked_date_sk_fk
+        tests:
+          - relationships:
+              to: ref('dim_date')
+              field: date_sk
+
+      - name: picked_time_sk_fk
+        tests:
+          - relationships:
+              to: ref('dim_time')
+              field: timesk
+
+
+  # =========================
+  # FACT INVOICES
+  # =========================
+
+  - name: fact_invoices
+    description: Invoice fact table
+
+    columns:
+
+      - name: invoice_line_sk
+        tests:
+          - unique
+          - not_null
+
+      - name: customer_sk_fk
+        tests:
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_sk
+
+      - name: sales_person_sk_fk
+        tests:
+          - relationships:
+              to: ref('dim_people')
+              field: sales_person_sk
+
+      - name: stock_item_sk_fk
+        tests:
+          - relationships:
+              to: ref('dim_stock_items')
+              field: stock_item_sk
+
+      - name: invoice_date_sk_fk
+        tests:
+          - relationships:
+              to: ref('dim_date')
+              field: date_sk
+
+      - name: confirmed_delivery_date_sk_fk
+        tests:
+          - relationships:
+              to: ref('dim_date')
+              field: date_sk
+
+      - name: confirmed_delivery_time_sk_fk
+        tests:
+          - relationships:
+              to: ref('dim_time')
+              field: timesk
+
+
+  # =========================
+  # FACT INVENTORY TRANSACTIONS
+  # =========================
+
+  - name: fact_inventory_transactions
+    description: Inventory movement transactions
+
+    columns:
+
+      - name: transaction_sk
+        tests:
+          - unique
+          - not_null
+
+      - name: stock_item_sk_fk
+        tests:
+          - relationships:
+              to: ref('dim_stock_items')
+              field: stock_item_sk
+
+      - name: customer_sk_fk
+        tests:
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_sk
+
+      - name: supplier_sk_fk
+        tests:
+          - relationships:
+              to: ref('dim_suppliers')
+              field: supplier_sk
+
+      - name: transaction_type_sk_fk
+        tests:
+          - relationships:
+              to: ref('dim_transaction_types')
+              field: transaction_type_sk
+
+      - name: transaction_date_sk_fk
+        tests:
+          - relationships:
+              to: ref('dim_date')
+              field: date_sk
+
+      - name: transaction_time_sk_fk
+        tests:
+          - relationships:
+              to: ref('dim_time')
+              field: timesk

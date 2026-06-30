@@ -1,0 +1,29 @@
+version: 2
+
+sources:
+  - name: raw_data
+    database: SUPPLY_CHAIN_DB
+    schema: RAW
+    tables:
+      - name: SALES_ORDERS
+      - name: SALES_ORDERLINES
+      - name: SALES_INVOICES
+      - name: SALES_INVOICELINES
+      - name: CUSTOMERS
+      - name: CUSTOMER_CATEGORIES
+      - name: PACKAGE_TYPES
+      - name: STOCK_ITEM_TRANSACTIONS
+      - name: CITIES
+      - name: STATE_PROVINCES
+      - name: COUNTRIES
+      - name: DELIVERY_METHODS
+      - name: PAYMENT_METHODS
+      - name: PEOPLE
+      - name: STOCK_ITEMS
+      - name: COLORS
+      - name: STOCK_ITEMS_STOCK_GROUPS
+      - name: STOCK_GROUPS
+      - name: SUPPLIERS
+      - name: SUPPLIER_CATEGORIES
+      - name: TRANSACTION_TYPES
+     
